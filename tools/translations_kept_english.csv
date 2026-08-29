@@ -1,0 +1,534 @@
+﻿category,po_file,source_en,说明
+T_fmt_symbol,frappe_zh.po,!=,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,"# ###,##",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,# ###.##,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,#'###.##,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,"#, ###.##",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,"#,###",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,"#,###.##",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,"#,###.###",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,"#,##,###.##",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,#.###,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,"#.###,##",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,#{0},纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,<,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,<=,纯格式/符号串（数字格式、运算符）
+M_jinja_doc,frappe_zh.po,"<h4>Email Reply Example</h4>
+
+<pre>Order Overdue
+
+Transaction {{ name }} has exceeded Due Date. Please take necessary action.
+
+Details
+
+- Customer: {{ customer }}
+- Amount: {{ grand_total }}
+</pre>
+
+<h4>How to get fieldnames</h4>
+
+<p>The fieldnames you can use in your email template are the fields in the document from which you are sending the email. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting the document type (e.g. Sales Invoice)</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>",Jinja 模板说明块，含代码
+U_html_rich,frappe_zh.po,"<h5 class=""text-muted uppercase"">Or</h5>",含 HTML 标签的富文本，避免机翻破坏标签
+M_jinja_doc,frappe_zh.po,"<h5>Message Example</h5>
+
+<pre>&lt;h3&gt;Order Overdue&lt;/h3&gt;
+
+&lt;p&gt;Transaction {{ doc.name }} has exceeded Due Date. Please take necessary action.&lt;/p&gt;
+
+&lt;!-- show last comment --&gt;
+{% if comments %}
+Last comment: {{ comments[-1].comment }} by {{ comments[-1].by }}
+{% endif %}
+
+&lt;h4&gt;Details&lt;/h4&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Customer: {{ doc.customer }}
+&lt;li&gt;Amount: {{ doc.grand_total }}
+&lt;/ul&gt;
+</pre>",Jinja 模板说明块，含代码
+U_html_rich,frappe_zh.po,"<p><strong>Condition Examples:</strong></p>
+<pre>doc.status==""Open""<br>doc.due_date==nowdate()<br>doc.total &gt; 40000
+</pre>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"<p>Multiple webforms can be created for a single doctype. Add filters specific to this webform to display correct record after submission.</p><p>For Example:</p>
+<p>If you create a separate webform every year to capture feedback from employees add a 
+ field named year in doctype and add a filter <b>year = 2023</b></p>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"<p>Set context before rendering a template. Example:</p><p>
+</p><div><pre><code>
+context.project = frappe.get_doc(""Project"", frappe.form_dict.name)
+</code></pre></div>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"<p>To interact with above HTML you will have to use `root_element` as a parent selector.</p><p>For example:</p><pre class=""p-3 bg-gray-100 border-radius rounded-sm mb-0"" style=""width: fit-content;""><code>// here root_element is provided by default
+let some_class_element = root_element.querySelector('.some-class');
+some_class_element.textContent = ""New content"";
+</code></pre>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"<p>Your OTP secret on {0} has been reset. If you did not perform this reset and did not request it, please contact your System Administrator immediately.</p>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"<pre>*  *  *  *  *
+┬  ┬  ┬  ┬  ┬
+│  │  │  │  │
+│  │  │  │  └ day of week (0 - 6) (0 is Sunday)
+│  │  │  └───── month (1 - 12)
+│  │  └────────── day of month (1 - 31)
+│  └─────────────── hour (0 - 23)
+└──────────────────── minute (0 - 59)
+
+---
+
+* - Any value
+/ - Step values
+</pre>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"<pre><code>doc.grand_total &gt; 0</code></pre>
+
+<p>Conditions should be written in simple Python. Please use properties available in the form only.</p>
+<p>Allowed functions:
+</p><ul>
+<li>frappe.db.get_value</li>
+<li>frappe.db.get_list</li>
+<li>frappe.session</li>
+<li>frappe.utils.now_datetime</li>
+<li>frappe.utils.get_datetime</li>
+<li>frappe.utils.add_to_date</li>
+<li>frappe.utils.now</li>
+</ul>
+<p>Example: </p><pre><code>doc.creation &gt; frappe.utils.add_to_date(frappe.utils.now_datetime(), days=-5, as_string=True, as_datetime=True) </code></pre><p></p>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,<strong>Warning:</strong> This field is system generated and may be overwritten by a future update. Modify it using {0} instead.,含 HTML 标签的富文本，避免机翻破坏标签
+T_fmt_symbol,frappe_zh.po,=,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,>,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,>=,纯格式/符号串（数字格式、运算符）
+T_paper_size,frappe_zh.po,A0,纸张尺寸代码
+T_paper_size,frappe_zh.po,A1,纸张尺寸代码
+T_paper_size,frappe_zh.po,A2,纸张尺寸代码
+T_paper_size,frappe_zh.po,A3,纸张尺寸代码
+T_paper_size,frappe_zh.po,A4,纸张尺寸代码
+T_paper_size,frappe_zh.po,A5,纸张尺寸代码
+T_paper_size,frappe_zh.po,A6,纸张尺寸代码
+T_paper_size,frappe_zh.po,A7,纸张尺寸代码
+T_paper_size,frappe_zh.po,A8,纸张尺寸代码
+T_paper_size,frappe_zh.po,A9,纸张尺寸代码
+M_too_short,frappe_zh.po,Ar,超短缩写，语义需人工判定
+M_too_short,frappe_zh.po,B,超短缩写，语义需人工判定
+T_paper_size,frappe_zh.po,B0,纸张尺寸代码
+T_paper_size,frappe_zh.po,B1,纸张尺寸代码
+T_paper_size,frappe_zh.po,B10,纸张尺寸代码
+T_paper_size,frappe_zh.po,B2,纸张尺寸代码
+T_paper_size,frappe_zh.po,B3,纸张尺寸代码
+T_paper_size,frappe_zh.po,B4,纸张尺寸代码
+T_paper_size,frappe_zh.po,B5,纸张尺寸代码
+T_paper_size,frappe_zh.po,B6,纸张尺寸代码
+T_paper_size,frappe_zh.po,B7,纸张尺寸代码
+T_paper_size,frappe_zh.po,B8,纸张尺寸代码
+T_paper_size,frappe_zh.po,B9,纸张尺寸代码
+T_tech_abbr,frappe_zh.po,CMD,编程术语缩写
+T_tech_abbr,frappe_zh.po,CSS,编程术语缩写
+U_html_rich,frappe_zh.po,Cannot cancel before submitting while transitioning from <b>{0} State</b> to <b>{1} State</b>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Cannot change state of Cancelled Document <b>({0} State)</b>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Cannot delete standard field <strong>{0}</strong>. You can hide it instead.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Cannot delete system generated field <strong>{0}</strong>. You can hide it instead.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Change the starting / current sequence number of an existing series. <br>
+
+Warning: Incorrectly updating counters can prevent documents from getting created.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Click on <b>Authorize Google Drive Access</b> to authorize Google Drive Access.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Configure how amended documents will be named.<br>
+
+Default behaviour is to follow an amend counter which adds a number to the end of the original name indicating the amended version. <br>
+
+Default Naming will make the amended document to behave same as new documents.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Congratulations on completing the module setup. If you want to learn more you can refer to the documentation <a target=""_blank"" href=""{0}"">here</a>.",含 HTML 标签的富文本，避免机翻破坏标签
+M_too_short,frappe_zh.po,Cr,超短缩写，语义需人工判定
+T_tech_abbr,frappe_zh.po,DESC,编程术语缩写
+U_html_rich,frappe_zh.po,"DocStatus of the following states have changed:<br><strong>{0}</strong><br>
+				Do you want to update the docstatus of existing documents in those states?<br>
+				This does not undo any effect bought in by the document's existing docstatus.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,DocType <b>{0}</b> provided for the field <b>{1}</b> must have atleast one Link field,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray application installed and running, to use the Raw Print feature.<br><br><a target=""_blank"" href=""https://qz.io/download/"">Click here to Download and install QZ Tray</a>.<br> <a target=""_blank"" href=""https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing"">Click here to learn more about Raw Printing</a>.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Filters <span class='filter-label'>{0}</span>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Filters will be accessible via <code>filters</code>. <br><br>Send output as <code>result = [result]</code>, or for old style <code>data = [columns], [result]</code>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Footer might not be visible as {0} option is disabled</div>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"For help see <a href=""https://frappeframework.com/docs/user/en/guides/portal-development/web-forms"" target=""_blank"">Client Script API and Examples</a>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"For more information, <a class=""text-muted"" href=""https://erpnext.com/docs/user/manual/en/setting-up/email/linking-emails-to-document"">click here</a>.",含 HTML 标签的富文本，避免机翻破坏标签
+T_tech_abbr,frappe_zh.po,GET,编程术语缩写
+M_too_short,frappe_zh.po,Go,超短缩写，语义需人工判定
+U_html_rich,frappe_zh.po,Google Calendar - Contact / email not found. Did not add attendee for -<br>{0},含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Grouped by <span style='font-weight:600;'>{0}</b>,含 HTML 标签的富文本，避免机翻破坏标签
+T_tech_abbr,frappe_zh.po,HTML,编程术语缩写
+M_too_short,frappe_zh.po,Is,超短缩写，语义需人工判定
+T_tech_abbr,frappe_zh.po,JS,编程术语缩写
+T_tech_abbr,frappe_zh.po,JSON,编程术语缩写
+M_too_short,frappe_zh.po,K,超短缩写，语义需人工判定
+M_too_short,frappe_zh.po,Kh,超短缩写，语义需人工判定
+M_too_short,frappe_zh.po,L,超短缩写，语义需人工判定
+M_too_short,frappe_zh.po,M,超短缩写，语义需人工判定
+U_html_rich,frappe_zh.po,Map route parameters into form variables. Example <code>/project/&lt;name&gt;</code>,含 HTML 标签的富文本，避免机翻破坏标签
+M_too_short,frappe_zh.po,Me,超短缩写，语义需人工判定
+U_html_rich,frappe_zh.po,"NOTE: If you add states or transitions in the table, it will be reflected in the Workflow Builder but you will have to position them manually. Also Workflow Builder is currently in <b>BETA</b>.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Naming Options:
+<ol><li><b>field:[fieldname]</b> - By Field</li><li><b>autoincrement</b> - Uses Databases' Auto Increment feature</li><li><b>naming_series:</b> - By Naming Series (field called naming_series must be present)</li><li><b>Prompt</b> - Prompt user for a name</li><li><b>[series]</b> - Series by prefix (separated by a dot); for example PRE.#####</li>
+<li><b>format:EXAMPLE-{MM}morewords{fieldname1}-{fieldname2}-{#####}</b> - Replace all braced words (fieldnames, date words (DD, MM, YY), series) with their value. Outside braces, any characters can be used.</li></ol>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Naming Options:
+<ol><li><b>field:[fieldname]</b> - By Field</li><li><b>naming_series:</b> - By Naming Series (field called naming_series must be present)</li><li><b>Prompt</b> - Prompt user for a name</li><li><b>[series]</b> - Series by prefix (separated by a dot); for example PRE.#####</li>
+<li><b>format:EXAMPLE-{MM}morewords{fieldname1}-{fieldname2}-{#####}</b> - Replace all braced words (fieldnames, date words (DD, MM, YY), series) with their value. Outside braces, any characters can be used.</li></ol>",含 HTML 标签的富文本，避免机翻破坏标签
+T_dotted_id,frappe_zh.po,Outlook.com,服务域名
+T_tech_abbr,frappe_zh.po,PATCH,编程术语缩写
+T_tech_abbr,frappe_zh.po,PUT,编程术语缩写
+U_html_rich,frappe_zh.po,Please enter the password for: <b>{0}</b>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Provide a list of allowed file extensions for file uploads. Each line should contain one allowed file type. If unset, all file extensions are allowed. Example: <br>CSV<br>JPG<br>PNG",含 HTML 标签的富文本，避免机翻破坏标签
+T_tech_abbr,frappe_zh.po,SQL,编程术语缩写
+U_html_rich,frappe_zh.po,"Set the filters here. For example:
+<pre class=""small text-muted""><code>
+[{
+	fieldname: ""company"",
+	label: __(""Company""),
+	fieldtype: ""Link"",
+	options: ""Company"",
+	default: frappe.defaults.get_user_default(""Company""),
+	reqd: 1
+},
+{
+	fieldname: ""account"",
+	label: __(""Account""),
+	fieldtype: ""Link"",
+	options: ""Account"",
+	reqd: 1
+}]
+</code></pre>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"Set the path to a whitelisted function that will return the data for the number card in the format:
+
+<pre class=""small text-muted""><code>
+{
+	""value"": value,
+	""fieldtype"": ""Currency"",
+	""route_options"": {""from_date"": ""2023-05-23""},
+	""route"": [""query-report"", ""Permitted Documents For User""]
+}</code></pre>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Submitted document cannot be converted back to draft while transitioning from <b>{0} State</b> to <b>{1} State</b>,含 HTML 标签的富文本，避免机翻破坏标签
+M_too_short,frappe_zh.po,T,超短缩写，语义需人工判定
+U_html_rich,frappe_zh.po,"The Client ID obtained from the Google Cloud Console under <a href=""https://console.cloud.google.com/apis/credentials"">
+""APIs &amp; Services"" &gt; ""Credentials""
+</a>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"The browser API key obtained from the Google Cloud Console under <a href=""https://console.cloud.google.com/apis/credentials"">
+""APIs &amp; Services"" &gt; ""Credentials""
+</a>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"The project number obtained from Google Cloud Console under <a href=""https://console.cloud.google.com/iam-admin/settings"">
+""IAM &amp; Admin"" &gt; ""Settings""
+</a>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"To add dynamic subject, use jinja tags like
+
+<div><pre><code>New {{ doc.doctype }} #{{ doc.name }}</code></pre></div>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"To add dynamic subject, use jinja tags like
+
+<div><pre><code>{{ doc.name }} Delivered</code></pre></div>",含 HTML 标签的富文本，避免机翻破坏标签
+M_jinja_doc,frappe_zh.po,"To add dynamic values from the document, use jinja tags like
+
+<div>
+<pre><code>{ ""id"": ""{{ doc.name }}"" }</code>
+</pre>
+</div>",Jinja 模板说明块，含代码
+U_html_rich,frappe_zh.po,To print output use <code>print(text)</code>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"To use Google Indexing, enable <a href=""/app/google-settings"">Google Settings</a>.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"To use Slack Channel, add a <a href=""#List/Slack%20Webhook%20URL/List"">Slack Webhook URL</a>.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,"URIs for receiving authorization code once the user allows access, as well as failure responses. Typically a REST endpoint exposed by the Client App.
+<br>e.g. http://hostname/api/method/frappe.integrations.oauth2_logins.login_via_facebook",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,frappe_zh.po,Workspace <b>{0}</b> does not exist,含 HTML 标签的富文本，避免机翻破坏标签
+T_dotted_id,frappe_zh.po,Yandex.Mail,服务域名
+T_snake_id,frappe_zh.po,after_insert,Frappe 钩子/字段名（程序标识符）
+M_too_short,frappe_zh.po,d,超短缩写，语义需人工判定
+M_too_short,frappe_zh.po,h,超短缩写，语义需人工判定
+M_too_short,frappe_zh.po,m,超短缩写，语义需人工判定
+T_snake_id,frappe_zh.po,on_cancel,Frappe 钩子/字段名（程序标识符）
+T_snake_id,frappe_zh.po,on_change,Frappe 钩子/字段名（程序标识符）
+T_snake_id,frappe_zh.po,on_submit,Frappe 钩子/字段名（程序标识符）
+T_snake_id,frappe_zh.po,on_trash,Frappe 钩子/字段名（程序标识符）
+T_snake_id,frappe_zh.po,on_update,Frappe 钩子/字段名（程序标识符）
+T_snake_id,frappe_zh.po,on_update_after_submit,Frappe 钩子/字段名（程序标识符）
+M_too_short,frappe_zh.po,s,超短缩写，语义需人工判定
+T_snake_id,frappe_zh.po,version_table,Frappe 钩子/字段名（程序标识符）
+T_fmt_symbol,frappe_zh.po,{0},纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,{0} ${label},纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,"{0} ${skip_list ? """" : type}",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,{0} ${type},纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,{0} ({1}),纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,{0} ({1}) - {2}%,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,{0} = {1},纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,frappe_zh.po,{0}: {1},纯格式/符号串（数字格式、运算符）
+U_html_rich,frappe_zh.po,{} Possibly invalid python code. <br>{},含 HTML 标签的富文本，避免机翻破坏标签
+T_fmt_symbol,erpnext_zh.po,0-30,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,1-10,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,1000+,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,11-50,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,1{0},纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,201-500,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,30-60,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,501-1000,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,51-200,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,60-90,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,<0,纯格式/符号串（数字格式、运算符）
+U_html_rich,erpnext_zh.po,"<b>Cannot create asset.</b><br><br>You're trying to create <b>{0} asset(s)</b> from {2} {3}.<br>However, only <b>{1} item(s)</b> were purchased and <b>{4} asset(s)</b> already exist against {5}.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<b>From Time</b> cannot be later than <b>To Time</b> for {0},含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<b>Row #{0}:</b> Bundle {1} in warehouse {2} has insufficient packed items:<br><div style='margin-top: 15px;'><ul style='line-height: 0.8;'>{3}</ul></div>,含 HTML 标签的富文本，避免机翻破坏标签
+M_jinja_doc,erpnext_zh.po,"<br>
+<h4>Note</h4>
+<ul>
+<li>
+You can use <a href=""https://jinja.palletsprojects.com/en/2.11.x/"" target=""_blank"">Jinja tags</a> in <b>Subject</b> and <b>Body</b> fields for dynamic values.
+</li><li>
+    All fields in this doctype are available under the <b>doc</b> object and all fields for the customer to whom the mail will go to is available under the  <b>customer</b> object.
+</li></ul>
+<h4> Examples</h4>
+<!-- {% raw %} -->
+<ul>
+    <li><b>Subject</b>:<br><br><pre><code>Statement Of Accounts for {{ customer.customer_name }}</code></pre><br></li>
+    <li><b>Body</b>: <br><br>
+<pre><code>Hello {{ customer.customer_name }},<br>PFA your Statement Of Accounts from {{ doc.from_date }} to {{ doc.to_date }}.</code> </pre></li>
+</ul>
+<!-- {% endraw %} -->",Jinja 模板说明块，含代码
+U_html_rich,erpnext_zh.po,"<div class=""columnHeading"">Other Details</div>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<div class=""text-muted text-center"">No Matching Bank Transactions Found</div>",含 HTML 标签的富文本，避免机翻破坏标签
+T_fmt_symbol,erpnext_zh.po,"<div class=""text-muted text-center"">{0}</div>",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,"<div id=""stock-levels-placeholder""></div>",纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,"<div id=\""item-prices-container\""></div>",纯格式/符号串（数字格式、运算符）
+U_html_rich,erpnext_zh.po,"<div style=""margin-bottom:10px; color: var(--gray-500) !important;"">Define alternate units for this item. Eg: 1 Box = 12 Nos, set conversion factor as 12. (Will also apply for variants) <a href=""https://docs.frappe.io/erpnext/uom"" target=""_blank"">Learn more &#8594;</a></div>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<div>
+<h3> All dimensions in centimeter only </h3>
+</div>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<h3>About Product Bundle</h3>
+
+<p>Aggregate group of <b>Items</b> into another <b>Item</b>. This is useful if you are bundling a certain <b>Items</b> into a package and you maintain stock of the packed <b>Items</b> and not the aggregate <b>Item</b>.</p>
+<p>The package <b>Item</b> will have <code>Is Stock Item</code> as <b>No</b> and <code>Is Sales Item</code> as <b>Yes</b>.</p>
+<h4>Example:</h4>
+<p>If you are selling Laptops and Backpacks separately and have a special price if the customer buys both, then the Laptop + Backpack will be a new Product Bundle Item.</p>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<h3>Currency Exchange Settings Help</h3>
+<p>There are 3 variables that could be used within the endpoint, result key and in values of the parameter.</p>
+<p>Exchange rate between {from_currency} and {to_currency} on {transaction_date} is fetched by the API.</p>
+<p>Example: If your endpoint is exchange.com/2021-08-01, then, you will have to input exchange.com/{transaction_date}</p>",含 HTML 标签的富文本，避免机翻破坏标签
+M_jinja_doc,erpnext_zh.po,"<h4>Body Text and Closing Text Example</h4>
+
+<div>We have noticed that you have not yet paid invoice {{sales_invoice}} for {{frappe.db.get_value(""Currency"", currency, ""symbol"")}} {{outstanding_amount}}. This is a friendly reminder that the invoice was due on {{due_date}}. Please pay the amount due immediately to avoid any further dunning cost.</div>
+
+<h4>How to get fieldnames</h4>
+
+<p>The fieldnames you can use in your template are the fields in the document. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting the document type (e.g. Sales Invoice)</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>",Jinja 模板说明块，含代码
+M_jinja_doc,erpnext_zh.po,"<h4>Contract Template Example</h4>
+
+<pre>Contract for Customer {{ party_name }}
+
+-Valid From : {{ start_date }} 
+-Valid To : {{ end_date }}
+</pre>
+
+<h4>How to get fieldnames</h4>
+
+<p>The field names you can use in your Contract Template are the fields in the Contract for which you are creating the template. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting the document type (e.g. Contract)</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>",Jinja 模板说明块，含代码
+M_jinja_doc,erpnext_zh.po,"<h4>Standard Terms and Conditions Example</h4>
+
+<pre>Delivery Terms for Order number {{ name }}
+
+-Order Date : {{ transaction_date }} 
+-Expected Delivery Date : {{ delivery_date }}
+</pre>
+
+<h4>How to get fieldnames</h4>
+
+<p>The fieldnames you can use in your email template are the fields in the document from which you are sending the email. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting the document type (e.g. Sales Invoice)</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>",Jinja 模板说明块，含代码
+U_html_rich,erpnext_zh.po,"<label class=""control-label"" style=""margin-bottom: 0px;"">Account Number Settings</label>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<label class=""control-label"" style=""margin-bottom: 0px;"">Amount In Words</label>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<label class=""control-label"" style=""margin-bottom: 0px;"">Date Settings</label>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<li>Clearance date must be after cheque date for row(s): {0}</li>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<li>Item {0} in row(s) {1} billed more than {2}</li>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<li>Packed Item {0}: Required {1}, Available {2}</li>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<li>Payment document required for row(s): {0}</li>,含 HTML 标签的富文本，避免机翻破坏标签
+T_fmt_symbol,erpnext_zh.po,<li>{}</li>,纯格式/符号串（数字格式、运算符）
+U_html_rich,erpnext_zh.po,<p>Cannot overbill for the following Items:</p>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<p>Following {0}s doesn't belong to Company {1} :</p>,含 HTML 标签的富文本，避免机翻破坏标签
+M_jinja_doc,erpnext_zh.po,"<p>In your <b>Email Template</b>, you can use the following special variables:
+</p>
+<ul>
+        <li>
+            <code>{{ update_password_link }}</code>: A link where your supplier can set a new password to log into your portal.
+        </li>
+        <li>
+            <code>{{ portal_link }}</code>: A link to this RFQ in your supplier portal.
+        </li>
+        <li>
+            <code>{{ supplier_name }}</code>: The company name of your supplier.
+        </li>
+        <li>
+            <code>{{ contact.salutation }} {{ contact.last_name }}</code>: The contact person of your supplier.
+        </li><li>
+            <code>{{ user_fullname }}</code>: Your full name.
+        </li>
+    </ul>
+<p></p>
+<p>Apart from these, you can access all values in this RFQ, like <code>{{ message_for_supplier }}</code> or <code>{{ terms }}</code>.</p>",Jinja 模板说明块，含代码
+U_html_rich,erpnext_zh.po,<p>Please correct the following row(s):</p><ul>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<p>Posting Date {0} cannot be before Purchase Order date for the following:</p><ul>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<p>Price List Rate has not been set as editable in Selling Settings. In this scenario, setting <strong>Update Price List Based On</strong> to <strong>Price List Rate</strong> will prevent auto-updation of Item Price.</p>Are you sure you want to continue?",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<p>To allow over-billing, please set allowance in Accounts Settings.</p>",含 HTML 标签的富文本，避免机翻破坏标签
+M_jinja_doc,erpnext_zh.po,"<pre><h5>Message Example</h5>
+
+&lt;p&gt; Thank You for being a part of {{ doc.company }}! We hope you are enjoying the service.&lt;/p&gt;
+
+&lt;p&gt; Please find enclosed the E Bill statement. The outstanding amount is {{ doc.grand_total }}.&lt;/p&gt;
+
+&lt;p&gt; We don't want you to be spending time running around in order to pay for your Bill.<br>After all, life is beautiful and the time you have in hand should be spent to enjoy it!<br>So here are our little ways to help you get more time for life! &lt;/p&gt;
+
+&lt;a href=""{{ payment_url }}""&gt; click here to pay &lt;/a&gt;
+
+</pre>",Jinja 模板说明块，含代码
+M_jinja_doc,erpnext_zh.po,"<pre><h5>Message Example</h5>
+
+&lt;p&gt;Dear {{ doc.contact_person }},&lt;/p&gt;
+
+&lt;p&gt;Requesting payment for {{ doc.doctype }}, {{ doc.name }} for {{ doc.grand_total }}.&lt;/p&gt;
+
+&lt;a href=""{{ payment_url }}""&gt; click here to pay &lt;/a&gt;
+
+</pre>",Jinja 模板说明块，含代码
+U_html_rich,erpnext_zh.po,"<span class=""h4""><b>Masters &amp; Reports</b></span>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<span class=""h4""><b>Reports &amp; Masters</b></span>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<span class=""h4""><b>Subcontracting Inward and Outward</b></span>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<span class=""h4""><b>Your Shortcuts
+			
+		
+			
+		
+			
+		</b></span>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<span class=""h4""><b>Your Shortcuts</b></span>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<strong>Grand Total:</strong> {0},含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,<strong>Outstanding Amount:</strong> {0},含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"<table class=""table table-bordered table-condensed"">
+<thead>
+  <tr>
+         <th class=""table-sr"" style=""width: 50%;"">Child Document</th>
+         <th class=""table-sr"" style=""width: 50%;"">Non Child Document</th>
+   </tr>
+</thead>
+<tbody>
+<tr>
+         <td>
+                  <p> To access parent document field use parent.fieldname and to access child table document field use doc.fieldname </p>
+
+         </td>
+         <td>
+                    <p>To access document field use doc.fieldname </p>
+         </td>
+</tr>
+<tr>
+        <td>
+                   <p><b>Example: </b> parent.doctype == ""Stock Entry"" and doc.item_code == ""Test"" </p>
+
+        </td>
+         <td>
+                   <p><b>Example: </b> doc.doctype == ""Stock Entry"" and doc.purpose == ""Manufacture""</p>    
+          </td>
+</tr>
+
+</tbody>
+</table>",含 HTML 标签的富文本，避免机翻破坏标签
+T_blood_type,erpnext_zh.po,A+,血型代码
+T_blood_type,erpnext_zh.po,A-,血型代码
+T_blood_type,erpnext_zh.po,AB+,血型代码
+T_blood_type,erpnext_zh.po,AB-,血型代码
+U_html_rich,erpnext_zh.po,Accounting Dimension <b>{0}</b> is required for 'Balance Sheet' account {1}.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Accounting Dimension <b>{0}</b> is required for 'Profit and Loss' account {1}.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Are you sure you want to delete {0}?<p>This action will also delete all associated Common Code documents.</p>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"Asset Depreciation Schedules created/updated:<br>{0}<br><br>Please check, edit if needed, and submit the Asset.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Asset Value Adjustment cannot be posted before Asset's purchase date <b>{0}</b>.,含 HTML 标签的富文本，避免机翻破坏标签
+T_blood_type,erpnext_zh.po,B+,血型代码
+T_blood_type,erpnext_zh.po,B-,血型代码
+T_tech_abbr,erpnext_zh.po,BFS,编程术语缩写
+U_html_rich,erpnext_zh.po,"By default, the Supplier Name is set as per the Supplier Name entered. If you want Suppliers to be named by a <a href='https://docs.erpnext.com/docs/user/manual/en/setting-up/settings/naming-series' target='_blank'>Naming Series</a> choose the 'Naming Series' option.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Cannot cancel this document as it is linked with the submitted Asset Value Adjustment <b>{0}</b>. Please cancel the Asset Value Adjustment to continue.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Cannot set the field <b>{0}</b> for copying in variants,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Creation of <b><a href='/app/{0}'>{1}(s)</a></b> successful,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"Creation of {0} failed.
+				Check <b><a href=""/app/bulk-transaction-log"">Bulk Transaction Log</a></b>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"Creation of {0} partially successful.
+				Check <b><a href=""/app/bulk-transaction-log"">Bulk Transaction Log</a></b>",含 HTML 标签的富文本，避免机翻破坏标签
+T_tech_abbr,erpnext_zh.po,DFS,编程术语缩写
+U_html_rich,erpnext_zh.po,Disassemble Qty cannot be less than or equal to <b>0</b>.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Enabling this option will allow you to record - <br><br> 1. Advances Received in a <b>Liability Account</b> instead of the <b>Asset Account</b><br><br>2. Advances Paid in an <b>Asset Account</b> instead of the <b> Liability Account</b>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"Enabling this will do the following:
+<ul style=""padding-left:16px"">
+<li>Make the rate column of all Packed/Bundle Items tables editable.</li>
+<li>Calculate the prices of all <a href=""/desk/product-bundle"" rel=""noopener noreferrer"">Product Bundles</a> in the Items table, based on the prices of its child Items, specified in the Packed/Bundle Items table. </li>
+</ul>
+Note: If this is enabled, updating the rate of the Product Bundle in the Items table will not change its price. It will get reset to the price based on its Child Items on saving the doc.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"For item <b>{0}</b>, only <b>{1}</b> asset have been created or linked to <b>{2}</b>. Please create or link <b>{3}</b> more asset with the respective document.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Go to <a href='/banking/statement-importer' target='_blank' style='text-decoration: underline;'>Bank Statement Importer</a> in the Banking module to use this importer.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Go to the <a href='/banking' target='_blank' style='text-decoration: underline;'>Banking module</a> to setup this rule.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"If <b>Enabled</b> - Reconciliation happens on the <b>Advance Payment posting date</b><br>
+If <b>Disabled</b> - Reconciliation happens on oldest of 2 Dates: <b>Invoice Date</b> or the <b>Advance Payment posting date</b><br>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"If checked, Stock will be reserved on <b>Submit</b>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"If enabled, formula for <b>Qty to Order</b>: <br>
+Required Qty (BOM) - <a href=""https://docs.frappe.io/erpnext/user/manual/en/projected-quantity"">Projected Qty</a>. <br> This helps avoid over-ordering.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"If enabled, formula for <b>Required Qty</b>: <br>
+Required Qty (BOM) - <a href=""https://docs.frappe.io/erpnext/user/manual/en/projected-quantity"">Projected Qty</a>. <br> This helps avoid over-ordering.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"Learn about <a href=""https://docs.frappe.io/erpnext/user/manual/en/common_party_accounting"" rel=""noopener noreferrer"">Common Party</a>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Manufacturer Part Number <b>{0}</b> is invalid,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Net Purchase Amount should be <b>equal</b> to purchase amount of one single Asset.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,No <strong>Account Data</strong> row found,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Note: Automatic log deletion only applies to logs of type <i>Update Cost</i>,含 HTML 标签的富文本，避免机翻破坏标签
+T_blood_type,erpnext_zh.po,O+,血型代码
+T_blood_type,erpnext_zh.po,O-,血型代码
+U_html_rich,erpnext_zh.po,"Opening Invoice has rounding adjustment of {0}.<br><br> '{1}' account is required to post these values. Please set it in Company: {2}.<br><br> Or, '{3}' can be enabled to not post any rounding adjustment.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Party Type and Party can only be set for Receivable / Payable account<br><br>{0},含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Please enter <b>Difference Account</b> or set default <b>Stock Adjustment Account</b> for company {0},含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Please select <b>Template Type</b> to download template,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Qty To Manufacture in the job card cannot be greater than Qty To Manufacture in the work order for the operation {0}. <br><br><b>Solution: </b> Either you can reduce the Qty To Manufacture in the job card or set the 'Overproduction Percentage For Work Order' in the {1}.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"Row #{0}: Selling rate for item {1} is lower than its {2}.
+					Selling {3} should be atleast {4}.<br><br>Alternatively,
+					you can disable '{5}' in {6} to bypass
+					this validation.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Sales Person <b>{0}</b> is disabled.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"Select whether to get items from a Sales Order or a Material Request. For now select <b>Sales Order</b>.
+ A Production Plan can also be created manually where you can select the Items to manufacture.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Serial and Batch Nos will be auto-reserved based on <b>Pick Serial / Batch Based On</b>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"Simple Python formula applied on Reading fields.<br> Numeric eg. 1: <b>reading_1 &gt; 0.2 and reading_1 &lt; 0.5</b><br>
+Numeric eg. 2: <b>mean &gt; 3.5</b> (mean of populated fields)<br>
+Value based eg.:  <b>reading_value in (""A"", ""B"", ""C"")</b>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Skipped {0} DocType(s):<br>{1},含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,Stock will be reserved on submission of <b>Purchase Receipt</b> created against Material Request for Sales Order.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"System will do an implicit conversion using the pegged currency. <br>
+Ex: Instead of AED -&gt; INR, system will do AED -&gt; USD -&gt; INR using the pegged exchange rate of AED against USD.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"The Stock Entry of type 'Manufacture' is known as backflush. Raw materials being consumed to manufacture finished goods is known as backflushing. <br><br> When creating Manufacture Entry, raw-material items are backflushed based on BOM of production item. If you want raw-material items to be backflushed based on Material Transfer entry made against that Work Order instead, then you can set it under this field.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"The following batches are expired, please restock them: <br> {0}",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,The following cancelled repost entries exist for <b>{0}</b>:<br><br>{1}<br><br>Kindly delete these entries before continuing.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,The sell quantity is less than the total asset quantity. The remaining quantity will be split into a new asset. This action cannot be undone. <br><br><b>Do you want to continue?</b>,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"The stock for the item {0} in the {1} warehouse was negative on the {2}. You should create a positive entry {3} before the date {4} and time {5} to post the correct valuation rate. For more details, please read the <a href='https://docs.erpnext.com/docs/user/manual/en/stock-adjustment-cogs-with-negative-stock'>documentation<a>.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"The stock has been reserved for the following Items and Warehouses, un-reserve the same to {0} the Stock Reconciliation: <br /><br /> {1}",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"There are two options to maintain valuation of stock. FIFO (first in - first out) and Moving Average. To understand this topic in detail please visit <a href='https://docs.frappe.io/erpnext/user/manual/en/calculation-of-valuation-rate-in-fifo-and-moving-average' target='_blank'>Item Valuation, FIFO and Moving Average.</a>",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,This Item is a Template and cannot be used in transactions.<br>All fields present in the 'Copy Fields to Variant' table in Item Variant Settings will be copied to its variant items.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"This module is scheduled for deprecation and will be completely removed in version 17, please use <a href=""https://frappe.io/crm"">Frappe CRM</a> instead.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,"This module is scheduled for deprecation and will be completely removed in version 17, please use <a href=""https://frappe.io/helpdesk"">Frappe Helpdesk</a> instead.",含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,This report shows all entries in the system where the <strong>clearance date is before the posting date</strong> which is incorrect.,含 HTML 标签的富文本，避免机翻破坏标签
+M_too_short,erpnext_zh.po,Up,超短缩写，语义需人工判定
+U_html_rich,erpnext_zh.po,Work Order cannot be created for following reason: <br> {0},含 HTML 标签的富文本，避免机翻破坏标签
+M_too_short,erpnext_zh.po,at,超短缩写，语义需人工判定
+T_snake_id,erpnext_zh.po,based_on,Frappe 钩子/字段名（程序标识符）
+T_snake_id,erpnext_zh.po,doc_type,Frappe 钩子/字段名（程序标识符）
+T_dotted_id,erpnext_zh.po,exchangerate.host,服务域名
+T_dotted_id,erpnext_zh.po,frankfurter.dev,服务域名
+T_snake_id,erpnext_zh.po,material_request_item,Frappe 钩子/字段名（程序标识符）
+T_snake_id,erpnext_zh.po,quotation_item,Frappe 钩子/字段名（程序标识符）
+T_snake_id,erpnext_zh.po,target_ref_field,Frappe 钩子/字段名（程序标识符）
+U_html_rich,erpnext_zh.po,{0} <b>{1}</b> has submitted Assets. Remove Item <b>{2}</b> from table to continue.,含 HTML 标签的富文本，避免机翻破坏标签
+U_html_rich,erpnext_zh.po,{0} is a mandatory Accounting Dimension. <br>Please set a value for {0} in Accounting Dimensions section.,含 HTML 标签的富文本，避免机翻破坏标签
+T_fmt_symbol,erpnext_zh.po,{0} {1},纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,{0}%,纯格式/符号串（数字格式、运算符）
+T_fmt_symbol,erpnext_zh.po,{},纯格式/符号串（数字格式、运算符）

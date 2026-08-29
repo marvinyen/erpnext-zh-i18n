@@ -1,0 +1,1079 @@
+batch,app_or_cat,source_text,reason,classify_code,should_translate
+A,frappe,!=,empty,T_fmt_symbol,False
+A,frappe,"# ###,##",empty,T_fmt_symbol,False
+A,frappe,"# ###,##",empty,T_fmt_symbol,False
+A,frappe,# ###.##,empty,T_fmt_symbol,False
+A,frappe,# ###.##,empty,T_fmt_symbol,False
+A,frappe,#'###.##,empty,T_fmt_symbol,False
+A,frappe,#'###.##,empty,T_fmt_symbol,False
+A,frappe,"#, ###.##",empty,T_fmt_symbol,False
+A,frappe,"#, ###.##",empty,T_fmt_symbol,False
+A,frappe,"#,###",empty,T_fmt_symbol,False
+A,frappe,"#,###",empty,T_fmt_symbol,False
+A,frappe,"#,###.##",empty,T_fmt_symbol,False
+A,frappe,"#,###.##",empty,T_fmt_symbol,False
+A,frappe,"#,###.###",empty,T_fmt_symbol,False
+A,frappe,"#,###.###",empty,T_fmt_symbol,False
+A,frappe,"#,##,###.##",empty,T_fmt_symbol,False
+A,frappe,"#,##,###.##",empty,T_fmt_symbol,False
+A,frappe,#.###,empty,T_fmt_symbol,False
+A,frappe,#.###,empty,T_fmt_symbol,False
+A,frappe,"#.###,##",empty,T_fmt_symbol,False
+A,frappe,"#.###,##",empty,T_fmt_symbol,False
+A,frappe,#{0},empty,T_fmt_symbol,False
+A,frappe,<,empty,T_fmt_symbol,False
+A,frappe,<=,empty,T_fmt_symbol,False
+A,frappe,"<div class=""well"">
+    Edit list of Series in the box. Rules:
+    <ul>
+        <li>Each Series Prefix on a new line.</li>
+        <li>Allowed special characters are ""/"" and ""-""</li>
+        <li>
+            Optionally, set the number of digits in the series using dot (.)
+            followed by hashes (#). For example, "".####"" means that the series
+            will have four digits. Default is five digits.
+        </li>
+        <li>
+            You can also use variables in the series name by putting them
+            between (.) dots
+            <br>
+            Supported Variables:
+            <ul>
+                <li><code>.YYYY.</code> - Year in 4 digits</li>
+                <li><code>.YY.</code> - Year in 2 digits</li>
+                <li><code>.MM.</code> - Month</li>
+                <li><code>.DD.</code> - Day of month</li>
+                <li><code>.WW.</code> - Week of the year</li>
+                <li><code>.FY.</code> - Fiscal Year</li>
+                <li>
+                    <code>.{fieldname}.</code> - fieldname on the document e.g.
+                    <code>branch</code>
+                </li>
+            </ul>
+        </li>
+    </ul>
+    Examples:
+    <ul>
+        <li>INV-</li>
+        <li>INV-10-</li>
+        <li>INVK-</li>
+        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>
+    </ul>
+</div>
+<br>
+",empty,T_code_block,False
+A,frappe,"<h3>Custom CSS Help</h3>
+
+<p>Notes:</p>
+
+<ol>
+<li>All field groups (label + value) are set attributes <code>data-fieldtype</code> and <code>data-fieldname</code></li>
+<li>All values are given class <code>value</code></li>
+<li>All Section Breaks are given class <code>section-break</code></li>
+<li>All Column Breaks are given class <code>column-break</code></li>
+</ol>
+
+<h4>Examples</h4>
+
+<p>1. Left align integers</p>
+
+<pre><code>[data-fieldtype=""Int""] .value { text-align: left; }</code></pre>
+
+<p>1. Add border to sections except the last section</p>
+
+<pre><code>.section-break { padding: 30px 0px; border-bottom: 1px solid #eee; }
+.section-break:last-child { padding-bottom: 0px; border-bottom: 0px;  }</code></pre>
+",empty,T_code_block,False
+A,frappe,"<h3>Print Format Help</h3>
+<hr>
+<h4>Introduction</h4>
+<p>Print Formats are rendered on the server side using the Jinja Templating Language. All forms have access to the <code>doc</code> object which contains information about the document that is being formatted. You can also access common utilities via the <code>frappe</code> module.</p>
+<p>For styling, the Boostrap CSS framework is provided and you can enjoy the full range of classes.</p>
+<hr>
+<h4>References</h4>
+<ol>
+	<li><a href=""http://jinja.pocoo.org/docs/templates/"" target=""_blank"">Jinja Templating Language</a></li>
+	<li><a href=""http://getbootstrap.com"" target=""_blank"">Bootstrap CSS Framework</a></li>
+</ol>
+<hr>
+<h4>Example</h4>
+<pre><code>&lt;h3&gt;{{ doc.select_print_heading or ""Invoice"" }}&lt;/h3&gt;
+&lt;div class=""row""&gt;
+	&lt;div class=""col-md-3 text-right""&gt;Customer Name&lt;/div&gt;
+	&lt;div class=""col-md-9""&gt;{{ doc.customer_name }}&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=""row""&gt;
+	&lt;div class=""col-md-3 text-right""&gt;Date&lt;/div&gt;
+	&lt;div class=""col-md-9""&gt;{{ doc.get_formatted(""invoice_date"") }}&lt;/div&gt;
+&lt;/div&gt;
+&lt;table class=""table table-bordered""&gt;
+	&lt;tbody&gt;
+		&lt;tr&gt;
+			&lt;th&gt;Sr&lt;/th&gt;
+			&lt;th&gt;Item Name&lt;/th&gt;
+			&lt;th&gt;Description&lt;/th&gt;
+			&lt;th class=""text-right""&gt;Qty&lt;/th&gt;
+			&lt;th class=""text-right""&gt;Rate&lt;/th&gt;
+			&lt;th class=""text-right""&gt;Amount&lt;/th&gt;
+		&lt;/tr&gt;
+		{%- for row in doc.items -%}
+		&lt;tr&gt;
+			&lt;td style=""width: 3%;""&gt;{{ row.idx }}&lt;/td&gt;
+			&lt;td style=""width: 20%;""&gt;
+				{{ row.item_name }}
+				{% if row.item_code != row.item_name -%}
+				&lt;br&gt;Item Code: {{ row.item_code}}
+				{%- endif %}
+			&lt;/td&gt;
+			&lt;td style=""width: 37%;""&gt;
+				&lt;div style=""border: 0px;""&gt;{{ row.description }}&lt;/div&gt;&lt;/td&gt;
+			&lt;td style=""width: 10%; text-align: right;""&gt;{{ row.qty }} {{ row.uom or row.stock_uom }}&lt;/td&gt;
+			&lt;td style=""width: 15%; text-align: right;""&gt;{{
+				row.get_formatted(""rate"", doc) }}&lt;/td&gt;
+			&lt;td style=""width: 15%; text-align: right;""&gt;{{
+				row.get_formatted(""amount"", doc) }}&lt;/td&gt;
+		&lt;/tr&gt;
+		{%- endfor -%}
+	&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<hr>
+<h4>Common Functions</h4>
+<table class=""table table-bordered"">
+	<tbody>
+		<tr>
+			<td style=""width: 30%;""><code>doc.get_formatted(""[fieldname]"", [parent_doc])</code></td>
+			<td>Get document value formatted as Date, Currency, etc. Pass parent <code>doc</code> for currency type fields.</td>
+		</tr>
+		<tr>
+			<td style=""width: 30%;""><code>frappe.db.get_value(""[doctype]"", ""[name]"", ""fieldname"")</code></td>
+			<td>Get value from another document.</td>
+		</tr>
+	</tbody>
+</table>
+",empty,T_code_block,False
+A,frappe,"<h4>Default Template</h4>
+<p>Uses <a href=""http://jinja.pocoo.org/docs/templates/"">Jinja Templating</a> and all the fields of Address (including Custom Fields if any) will be available</p>
+<pre><code>{{ address_line1 }}&lt;br&gt;
+{% if address_line2 %}{{ address_line2 }}&lt;br&gt;{% endif -%}
+{{ city }}&lt;br&gt;
+{% if state %}{{ state }}&lt;br&gt;{% endif -%}
+{% if pincode %} PIN:  {{ pincode }}&lt;br&gt;{% endif -%}
+{{ country }}&lt;br&gt;
+{% if phone %}Phone: {{ phone }}&lt;br&gt;{% endif -%}
+{% if fax %}Fax: {{ fax }}&lt;br&gt;{% endif -%}
+{% if email_id %}Email: {{ email_id }}&lt;br&gt;{% endif -%}
+</code></pre>",empty,T_code_block,False
+A,frappe,"<h4>Email Reply Example</h4>
+
+<pre>Order Overdue
+
+Transaction {{ name }} has exceeded Due Date. Please take necessary action.
+
+Details
+
+- Customer: {{ customer }}
+- Amount: {{ grand_total }}
+</pre>
+
+<h4>How to get fieldnames</h4>
+
+<p>The fieldnames you can use in your email template are the fields in the document from which you are sending the email. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting the document type (e.g. Sales Invoice)</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>
+",empty,T_code_block,False
+A,frappe,"<h5>Message Example</h5>
+
+<pre>&lt;h3&gt;Order Overdue&lt;/h3&gt;
+
+&lt;p&gt;Transaction {{ doc.name }} has exceeded Due Date. Please take necessary action.&lt;/p&gt;
+
+&lt;!-- show last comment --&gt;
+{% if comments %}
+Last comment: {{ comments[-1].comment }} by {{ comments[-1].by }}
+{% endif %}
+
+&lt;h4&gt;Details&lt;/h4&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Customer: {{ doc.customer }}
+&lt;li&gt;Amount: {{ doc.grand_total }}
+&lt;/ul&gt;
+</pre>",empty,T_code_block,False
+A,frappe,"<p><strong>Condition Examples:</strong></p>
+<pre>doc.status==""Open""<br>doc.due_date==nowdate()<br>doc.total &gt; 40000
+</pre>",empty,T_code_block,False
+A,frappe,"<p><strong>Condition Examples:</strong></p>
+<pre>doc.status==""Open""<br>doc.due_date==nowdate()<br>doc.total &gt; 40000
+</pre>
+",empty,T_code_block,False
+A,frappe,"<p>Set context before rendering a template. Example:</p><p>
+</p><div><pre><code>
+context.project = frappe.get_doc(""Project"", frappe.form_dict.name)
+</code></pre></div>",empty,T_code_block,False
+A,frappe,"<p>To interact with above HTML you will have to use `root_element` as a parent selector.</p><p>For example:</p><pre class=""p-3 bg-gray-100 border-radius rounded-sm mb-0"" style=""width: fit-content;""><code>// here root_element is provided by default
+let some_class_element = root_element.querySelector('.some-class');
+some_class_element.textContent = ""New content"";
+</code></pre>",empty,T_code_block,False
+A,frappe,"<pre>*  *  *  *  *
+┬  ┬  ┬  ┬  ┬
+│  │  │  │  │
+│  │  │  │  └ day of week (0 - 6) (0 is Sunday)
+│  │  │  └───── month (1 - 12)
+│  │  └────────── day of month (1 - 31)
+│  └─────────────── hour (0 - 23)
+└──────────────────── minute (0 - 59)
+
+---
+
+* - Any value
+/ - Step values
+</pre>
+",empty,T_code_block,False
+A,frappe,"<pre>*  *  *  *  *
+┬  ┬  ┬  ┬  ┬
+│  │  │  │  │
+│  │  │  │  └ day of week (0 - 6) (0 is Sunday)
+│  │  │  └───── month (1 - 12)
+│  │  └────────── day of month (1 - 31)
+│  └─────────────── hour (0 - 23)
+└──────────────────── minute (0 - 59)
+
+---
+
+* - Any value
+/ - Step values
+</pre>
+",empty,T_code_block,False
+A,frappe,"<pre><code>doc.grand_total &gt; 0</code></pre>
+
+<p>Conditions should be written in simple Python. Please use properties available in the form only.</p>
+<p>Allowed functions:
+</p><ul>
+<li>frappe.db.get_value</li>
+<li>frappe.db.get_list</li>
+<li>frappe.session</li>
+<li>frappe.utils.now_datetime</li>
+<li>frappe.utils.get_datetime</li>
+<li>frappe.utils.add_to_date</li>
+<li>frappe.utils.now</li>
+</ul>
+<p>Example: </p><pre><code>doc.creation &gt; frappe.utils.add_to_date(frappe.utils.now_datetime(), days=-5, as_string=True, as_datetime=True) </code></pre><p></p>",empty,T_code_block,False
+A,frappe,=,empty,T_fmt_symbol,False
+A,frappe,>,empty,T_fmt_symbol,False
+A,frappe,>=,empty,T_fmt_symbol,False
+A,frappe,A0,empty,T_paper_size,False
+A,frappe,A1,empty,T_paper_size,False
+A,frappe,A2,empty,T_paper_size,False
+A,frappe,A3,empty,T_paper_size,False
+A,frappe,A4,empty,T_paper_size,False
+A,frappe,A5,empty,T_paper_size,False
+A,frappe,A6,empty,T_paper_size,False
+A,frappe,A7,empty,T_paper_size,False
+A,frappe,A8,empty,T_paper_size,False
+A,frappe,A9,empty,T_paper_size,False
+A,frappe,API,identity,T_tech_abbr,False
+A,frappe,ASC,identity,T_tech_abbr,False
+A,frappe,ASC,identity,T_tech_abbr,False
+A,frappe,Ar,empty,T_short_abbr,False
+A,frappe,Arial,identity,U_single_word,True
+A,frappe,B,empty,T_short_abbr,False
+A,frappe,B0,empty,T_paper_size,False
+A,frappe,B1,empty,T_paper_size,False
+A,frappe,B10,empty,T_paper_size,False
+A,frappe,B2,empty,T_paper_size,False
+A,frappe,B3,empty,T_paper_size,False
+A,frappe,B4,empty,T_paper_size,False
+A,frappe,B5,empty,T_paper_size,False
+A,frappe,B6,empty,T_paper_size,False
+A,frappe,B7,empty,T_paper_size,False
+A,frappe,B8,empty,T_paper_size,False
+A,frappe,B9,empty,T_paper_size,False
+A,frappe,BCC,empty,T_tech_abbr,False
+A,frappe,BCC,empty,T_tech_abbr,False
+A,frappe,C5E,empty,T_paper_size,False
+A,frappe,CC,identity,T_tech_abbr,False
+A,frappe,CC,identity,T_tech_abbr,False
+A,frappe,CC,identity,T_tech_abbr,False
+A,frappe,CSS,empty,T_tech_abbr,False
+A,frappe,CSS,empty,T_tech_abbr,False
+A,frappe,CSS,empty,T_tech_abbr,False
+A,frappe,CSV,identity,T_tech_abbr,False
+A,frappe,CSV,identity,T_tech_abbr,False
+A,frappe,Comm10E,identity,U_short_phrase,True
+A,frappe,Cr,empty,T_short_abbr,False
+A,frappe,Cron,empty,T_tech_word,False
+A,frappe,Cron,empty,T_tech_word,False
+A,frappe,DESC,empty,T_tech_abbr,False
+A,frappe,DESC,empty,T_tech_abbr,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,DocType,identity,T_framework_id,False
+A,frappe,Executive,empty,T_paper_size,False
+A,frappe,"Filters will be accessible via <code>filters</code>. <br><br>Send output as <code>result = [result]</code>, or for old style <code>data = [columns], [result]</code>",empty,T_code_block,False
+A,frappe,Folio,empty,T_paper_size,False
+A,frappe,GET,empty,T_tech_abbr,False
+A,frappe,Go,empty,T_short_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,HTML,empty,T_tech_abbr,False
+A,frappe,Helvetica Neue,identity,U_short_phrase,True
+A,frappe,"If the condition is satisfied user will be rewarded with the points. eg. doc.status == 'Closed'
+",empty,T_code_block,False
+A,frappe,Is,empty,T_short_abbr,False
+A,frappe,JS,empty,T_tech_abbr,False
+A,frappe,JSON,empty,T_tech_abbr,False
+A,frappe,JSON,empty,T_tech_abbr,False
+A,frappe,JSON,empty,T_tech_abbr,False
+A,frappe,JSON,empty,T_tech_abbr,False
+A,frappe,K,empty,T_short_abbr,False
+A,frappe,Kh,empty,T_short_abbr,False
+A,frappe,L,empty,T_short_abbr,False
+A,frappe,Legal,empty,T_paper_size,False
+A,frappe,Letter,empty,T_paper_size,False
+A,frappe,M,empty,T_short_abbr,False
+A,frappe,Map route parameters into form variables. Example <code>/project/&lt;name&gt;</code>,empty,T_code_block,False
+A,frappe,Me,empty,T_short_abbr,False
+A,frappe,Office 365,identity,U_single_word,True
+A,frappe,OpenLDAP,identity,U_single_word,True
+A,frappe,Outlook.com,empty,T_dotted_id,False
+A,frappe,PATCH,empty,T_tech_abbr,False
+A,frappe,PDF,identity,T_tech_abbr,False
+A,frappe,PID,empty,T_tech_abbr,False
+A,frappe,PUT,empty,T_tech_abbr,False
+A,frappe,PUT,empty,T_tech_abbr,False
+A,frappe,SMS,empty,T_tech_abbr,False
+A,frappe,SMS,empty,T_tech_abbr,False
+A,frappe,SMS,empty,T_tech_abbr,False
+A,frappe,SQL,empty,T_tech_abbr,False
+A,frappe,"Set the filters here. For example:
+<pre class=""small text-muted""><code>
+[{
+	fieldname: ""company"",
+	label: __(""Company""),
+	fieldtype: ""Link"",
+	options: ""Company"",
+	default: frappe.defaults.get_user_default(""Company""),
+	reqd: 1
+},
+{
+	fieldname: ""account"",
+	label: __(""Account""),
+	fieldtype: ""Link"",
+	options: ""Account"",
+	reqd: 1
+}]
+</code></pre>",empty,T_code_block,False
+A,frappe,"Set the path to a whitelisted function that will return the data for the number card in the format:
+
+<pre class=""small text-muted""><code>
+{
+	""value"": value,
+	""fieldtype"": ""Currency"",
+	""route_options"": {""from_date"": ""2023-05-23""},
+	""route"": [""query-report"", ""Permitted Documents For User""]
+}</code></pre>",empty,T_code_block,False
+A,frappe,SparkPost,identity,U_single_word,True
+A,frappe,T,empty,T_short_abbr,False
+A,frappe,Tabloid,empty,T_paper_size,False
+A,frappe,Test_Folder,identity,T_snake_id,False
+A,frappe,"This field will appear only if the fieldname defined here has value OR the rules are true (examples):
+myfield
+eval:doc.myfield=='My Value'
+eval:doc.age&gt;18",empty,T_code_block,False
+A,frappe,"To add dynamic subject, use jinja tags like
+
+<div><pre><code>New {{ doc.doctype }} #{{ doc.name }}</code></pre></div>",empty,T_code_block,False
+A,frappe,"To add dynamic subject, use jinja tags like
+
+<div><pre><code>{{ doc.name }} Delivered</code></pre></div>",empty,T_code_block,False
+A,frappe,"To add dynamic values from the document, use jinja tags like
+
+<div>
+<pre><code>{ ""id"": ""{{ doc.name }}"" }</code>
+</pre>
+</div>",empty,T_code_block,False
+A,frappe,To print output use <code>print(text)</code>,empty,T_code_block,False
+A,frappe,Yandex.Mail,empty,T_dotted_id,False
+A,frappe,after_insert,empty,T_snake_id,False
+A,frappe,d,empty,T_short_abbr,False
+A,frappe,dd.mm.yyyy,identity,T_dotted_id,False
+A,frappe,h,empty,T_short_abbr,False
+A,frappe,jane@example.com,identity,U_short_phrase,True
+A,frappe,m,empty,T_short_abbr,False
+A,frappe,old_parent,identity,T_snake_id,False
+A,frappe,on_cancel,empty,T_snake_id,False
+A,frappe,on_change,empty,T_snake_id,False
+A,frappe,on_submit,empty,T_snake_id,False
+A,frappe,on_trash,empty,T_snake_id,False
+A,frappe,on_update,empty,T_snake_id,False
+A,frappe,on_update_after_submit,empty,T_snake_id,False
+A,frappe,s,empty,T_short_abbr,False
+A,frappe,s256,identity,U_single_word,True
+A,frappe,version_table,empty,T_snake_id,False
+A,frappe,{0},empty,T_fmt_symbol,False
+A,frappe,{0} ${label},empty,T_fmt_symbol,False
+A,frappe,"{0} ${skip_list ? """" : type}",empty,T_fmt_symbol,False
+A,frappe,{0} ${type},empty,T_fmt_symbol,False
+A,frappe,{0} ({1}),empty,T_fmt_symbol,False
+A,frappe,{0} ({1}) - {2}%,empty,T_fmt_symbol,False
+A,frappe,{0} = {1},empty,T_fmt_symbol,False
+A,frappe,{0} M,identity,U_with_placeholder,True
+A,frappe,{0} d,identity,U_with_placeholder,True
+A,frappe,{0} h,identity,U_with_placeholder,True
+A,frappe,{0} m,identity,U_with_placeholder,True
+A,frappe,{0} w,identity,U_with_placeholder,True
+A,frappe,{0} y,identity,U_with_placeholder,True
+A,frappe,{0}: {1},empty,T_fmt_symbol,False
+A,erpnext,  ,empty,X_empty,False
+A,erpnext,0-30,empty,T_fmt_symbol,False
+A,erpnext,1-10,empty,T_fmt_symbol,False
+A,erpnext,1000+,empty,T_fmt_symbol,False
+A,erpnext,11-50,empty,T_fmt_symbol,False
+A,erpnext,1{0},empty,T_fmt_symbol,False
+A,erpnext,201-500,empty,T_fmt_symbol,False
+A,erpnext,30-60,empty,T_fmt_symbol,False
+A,erpnext,501-1000,empty,T_fmt_symbol,False
+A,erpnext,51-200,empty,T_fmt_symbol,False
+A,erpnext,60-90,empty,T_fmt_symbol,False
+A,erpnext,<0,empty,T_fmt_symbol,False
+A,erpnext,"<br>
+<h4>Note</h4>
+<ul>
+<li>
+You can use <a href=""https://jinja.palletsprojects.com/en/2.11.x/"" target=""_blank"">Jinja tags</a> in <b>Subject</b> and <b>Body</b> fields for dynamic values.
+</li><li>
+    All fields in this doctype are available under the <b>doc</b> object and all fields for the customer to whom the mail will go to is available under the  <b>customer</b> object.
+</li></ul>
+<h4> Examples</h4>
+<!-- {% raw %} -->
+<ul>
+    <li><b>Subject</b>:<br><br><pre><code>Statement Of Accounts for {{ customer.customer_name }}</code></pre><br></li>
+    <li><b>Body</b>: <br><br>
+<pre><code>Hello {{ customer.customer_name }},<br>PFA your Statement Of Accounts from {{ doc.from_date }} to {{ doc.to_date }}.</code> </pre></li>
+</ul>
+<!-- {% endraw %} -->",empty,T_code_block,False
+A,erpnext,"<div class=""text-muted text-center"">{0}</div>",empty,T_fmt_symbol,False
+A,erpnext,"<div id=""stock-levels-placeholder""></div>",empty,T_fmt_symbol,False
+A,erpnext,"<div id=\""item-prices-container\""></div>",empty,T_fmt_symbol,False
+A,erpnext,"<h3>About Product Bundle</h3>
+
+<p>Aggregate group of <b>Items</b> into another <b>Item</b>. This is useful if you are bundling a certain <b>Items</b> into a package and you maintain stock of the packed <b>Items</b> and not the aggregate <b>Item</b>.</p>
+<p>The package <b>Item</b> will have <code>Is Stock Item</code> as <b>No</b> and <code>Is Sales Item</code> as <b>Yes</b>.</p>
+<h4>Example:</h4>
+<p>If you are selling Laptops and Backpacks separately and have a special price if the customer buys both, then the Laptop + Backpack will be a new Product Bundle Item.</p>",empty,T_code_block,False
+A,erpnext,"<h4>Body Text and Closing Text Example</h4>
+
+<div>We have noticed that you have not yet paid invoice {{sales_invoice}} for {{frappe.db.get_value(""Currency"", currency, ""symbol"")}} {{outstanding_amount}}. This is a friendly reminder that the invoice was due on {{due_date}}. Please pay the amount due immediately to avoid any further dunning cost.</div>
+
+<h4>How to get fieldnames</h4>
+
+<p>The fieldnames you can use in your template are the fields in the document. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting the document type (e.g. Sales Invoice)</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>",empty,T_code_block,False
+A,erpnext,"<h4>Contract Template Example</h4>
+
+<pre>Contract for Customer {{ party_name }}
+
+-Valid From : {{ start_date }} 
+-Valid To : {{ end_date }}
+</pre>
+
+<h4>How to get fieldnames</h4>
+
+<p>The field names you can use in your Contract Template are the fields in the Contract for which you are creating the template. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting the document type (e.g. Contract)</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>",empty,T_code_block,False
+A,erpnext,"<h4>Standard Terms and Conditions Example</h4>
+
+<pre>Delivery Terms for Order number {{ name }}
+
+-Order Date : {{ transaction_date }} 
+-Expected Delivery Date : {{ delivery_date }}
+</pre>
+
+<h4>How to get fieldnames</h4>
+
+<p>The fieldnames you can use in your email template are the fields in the document from which you are sending the email. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting the document type (e.g. Sales Invoice)</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>",empty,T_code_block,False
+A,erpnext,<li>{}</li>,empty,T_fmt_symbol,False
+A,erpnext,"<p>In your <b>Email Template</b>, you can use the following special variables:
+</p>
+<ul>
+        <li>
+            <code>{{ update_password_link }}</code>: A link where your supplier can set a new password to log into your portal.
+        </li>
+        <li>
+            <code>{{ portal_link }}</code>: A link to this RFQ in your supplier portal.
+        </li>
+        <li>
+            <code>{{ supplier_name }}</code>: The company name of your supplier.
+        </li>
+        <li>
+            <code>{{ contact.salutation }} {{ contact.last_name }}</code>: The contact person of your supplier.
+        </li><li>
+            <code>{{ user_fullname }}</code>: Your full name.
+        </li>
+    </ul>
+<p></p>
+<p>Apart from these, you can access all values in this RFQ, like <code>{{ message_for_supplier }}</code> or <code>{{ terms }}</code>.</p>",empty,T_code_block,False
+A,erpnext,"<pre><h5>Message Example</h5>
+
+&lt;p&gt; Thank You for being a part of {{ doc.company }}! We hope you are enjoying the service.&lt;/p&gt;
+
+&lt;p&gt; Please find enclosed the E Bill statement. The outstanding amount is {{ doc.grand_total }}.&lt;/p&gt;
+
+&lt;p&gt; We don't want you to be spending time running around in order to pay for your Bill.<br>After all, life is beautiful and the time you have in hand should be spent to enjoy it!<br>So here are our little ways to help you get more time for life! &lt;/p&gt;
+
+&lt;a href=""{{ payment_url }}""&gt; click here to pay &lt;/a&gt;
+
+</pre>
+",empty,T_code_block,False
+A,erpnext,"<pre><h5>Message Example</h5>
+
+&lt;p&gt;Dear {{ doc.contact_person }},&lt;/p&gt;
+
+&lt;p&gt;Requesting payment for {{ doc.doctype }}, {{ doc.name }} for {{ doc.grand_total }}.&lt;/p&gt;
+
+&lt;a href=""{{ payment_url }}""&gt; click here to pay &lt;/a&gt;
+
+</pre>
+",empty,T_code_block,False
+A,erpnext,"<table class=""table table-bordered table-condensed"">
+<thead>
+  <tr>
+         <th class=""table-sr"" style=""width: 50%;"">Child Document</th>
+         <th class=""table-sr"" style=""width: 50%;"">Non Child Document</th>
+   </tr>
+</thead>
+<tbody>
+<tr>
+         <td>
+                  <p> To access parent document field use parent.fieldname and to access child table document field use doc.fieldname </p>
+
+         </td>
+         <td>
+                    <p>To access document field use doc.fieldname </p>
+         </td>
+</tr>
+<tr>
+        <td>
+                   <p><b>Example: </b> parent.doctype == ""Stock Entry"" and doc.item_code == ""Test"" </p>
+
+        </td>
+         <td>
+                   <p><b>Example: </b> doc.doctype == ""Stock Entry"" and doc.purpose == ""Manufacture""</p>    
+          </td>
+</tr>
+
+</tbody>
+</table>
+
+
+
+
+
+
+",empty,T_code_block,False
+A,erpnext,A+,empty,T_blood_type,False
+A,erpnext,A-,empty,T_blood_type,False
+A,erpnext,AB+,empty,T_blood_type,False
+A,erpnext,AB-,empty,T_blood_type,False
+A,erpnext,B+,empty,T_blood_type,False
+A,erpnext,B-,empty,T_blood_type,False
+A,erpnext,BFS,empty,T_tech_abbr,False
+A,erpnext,CRM,empty,T_tech_abbr,False
+A,erpnext,DFS,empty,T_tech_abbr,False
+A,erpnext,EAN,empty,T_tech_abbr,False
+A,erpnext,ERPNext,empty,T_framework_id,False
+A,erpnext,FIFO,empty,T_tech_abbr,False
+A,erpnext,GS1,identity,U_single_word,True
+A,erpnext,GTIN,empty,T_tech_abbr,False
+A,erpnext,ISBN,empty,T_tech_abbr,False
+A,erpnext,ISSN,empty,T_tech_abbr,False
+A,erpnext,LIFO,empty,T_tech_abbr,False
+A,erpnext,Lft,empty,T_framework_id,False
+A,erpnext,MPS,empty,T_tech_abbr,False
+A,erpnext,O+,empty,T_blood_type,False
+A,erpnext,O-,empty,T_blood_type,False
+A,erpnext,PCV,empty,T_tech_abbr,False
+A,erpnext,POS,identity,T_tech_abbr,False
+A,erpnext,PZN,empty,T_tech_abbr,False
+A,erpnext,Period_from_date,empty,T_snake_id,False
+A,erpnext,Python expression evaluated on the server. Use doc.fieldname for the row and parent.fieldname for the parent document. When it evaluates to true the dimension becomes mandatory. Example: doc.t_warehouse and doc.qty > 0,empty,T_code_block,False
+A,erpnext,Regex,empty,T_tech_word,False
+A,erpnext,Rgt,empty,T_framework_id,False
+A,erpnext,"Simple Python Expression, Example: doc.status == 'Open' and doc.issue_type == 'Bug'",empty,T_code_block,False
+A,erpnext,UOM,identity,T_tech_abbr,False
+A,erpnext,UPC,empty,T_tech_abbr,False
+A,erpnext,Up,empty,T_short_abbr,False
+A,erpnext,Vimeo,identity,U_single_word,True
+A,erpnext,YouTube,identity,U_single_word,True
+A,erpnext,`Allow Negative rates for Items`,identity,U_sentence,True
+A,erpnext,at,empty,T_short_abbr,False
+A,erpnext,based_on,empty,T_snake_id,False
+A,erpnext,doc_type,empty,T_snake_id,False
+A,erpnext,exchangerate.host,empty,T_dotted_id,False
+A,erpnext,fieldname,empty,T_framework_id,False
+A,erpnext,frankfurter.dev,empty,T_dotted_id,False
+A,erpnext,frankfurter.dev - v2,identity,U_short_phrase,True
+A,erpnext,material_request_item,empty,T_snake_id,False
+A,erpnext,rgt,empty,T_framework_id,False
+A,erpnext,target_ref_field,empty,T_snake_id,False
+A,erpnext,{0} {1},empty,T_fmt_symbol,False
+A,erpnext,{0}%,empty,T_fmt_symbol,False
+A,erpnext,{},empty,T_fmt_symbol,False
+B,doctype_name;field_label;select_option,DocType,tech,T_framework_id,False
+B,field_label;select_option,API,tech,T_tech_abbr,False
+B,field_label;select_option,Impersonate,tech,U_single_word,True
+B,field_label;select_option,JSON,tech,T_tech_abbr,False
+B,doctype_name;field_label,UOM,tech,T_tech_abbr,False
+B,select_option,!=,tech,T_fmt_symbol,False
+B,select_option,0,tech,T_fmt_symbol,False
+B,select_option,1,tech,T_fmt_symbol,False
+B,select_option,1-10,tech,T_fmt_symbol,False
+B,select_option,10,tech,T_fmt_symbol,False
+B,select_option,100,tech,T_fmt_symbol,False
+B,select_option,1000+,tech,T_fmt_symbol,False
+B,select_option,11,tech,T_fmt_symbol,False
+B,select_option,11-50,tech,T_fmt_symbol,False
+B,select_option,12,tech,T_fmt_symbol,False
+B,select_option,13,tech,T_fmt_symbol,False
+B,select_option,14,tech,T_fmt_symbol,False
+B,select_option,15,tech,T_fmt_symbol,False
+B,select_option,16,tech,T_fmt_symbol,False
+B,select_option,17,tech,T_fmt_symbol,False
+B,select_option,18,tech,T_fmt_symbol,False
+B,select_option,19,tech,T_fmt_symbol,False
+B,select_option,2,tech,T_fmt_symbol,False
+B,select_option,20,tech,T_fmt_symbol,False
+B,select_option,201-500,tech,T_fmt_symbol,False
+B,select_option,21,tech,T_fmt_symbol,False
+B,select_option,22,tech,T_fmt_symbol,False
+B,select_option,23,tech,T_fmt_symbol,False
+B,select_option,24,tech,T_fmt_symbol,False
+B,select_option,25,tech,T_fmt_symbol,False
+B,select_option,250,tech,T_fmt_symbol,False
+B,select_option,26,tech,T_fmt_symbol,False
+B,select_option,27,tech,T_fmt_symbol,False
+B,select_option,28,tech,T_fmt_symbol,False
+B,select_option,29,tech,T_fmt_symbol,False
+B,select_option,3,tech,T_fmt_symbol,False
+B,select_option,30,tech,T_fmt_symbol,False
+B,select_option,301,tech,T_fmt_symbol,False
+B,select_option,302,tech,T_fmt_symbol,False
+B,select_option,307,tech,T_fmt_symbol,False
+B,select_option,308,tech,T_fmt_symbol,False
+B,select_option,4,tech,T_fmt_symbol,False
+B,select_option,5,tech,T_fmt_symbol,False
+B,select_option,500,tech,T_fmt_symbol,False
+B,select_option,501-1000,tech,T_fmt_symbol,False
+B,select_option,51-200,tech,T_fmt_symbol,False
+B,select_option,6,tech,T_fmt_symbol,False
+B,select_option,7,tech,T_fmt_symbol,False
+B,select_option,8,tech,T_fmt_symbol,False
+B,select_option,9,tech,T_fmt_symbol,False
+B,select_option,<,tech,T_fmt_symbol,False
+B,select_option,<=,tech,T_fmt_symbol,False
+B,select_option,=,tech,T_fmt_symbol,False
+B,select_option,>,tech,T_fmt_symbol,False
+B,select_option,>=,tech,T_fmt_symbol,False
+B,select_option,A+,tech,T_blood_type,False
+B,select_option,A-,tech,T_blood_type,False
+B,select_option,A0,tech,T_paper_size,False
+B,select_option,A1,tech,T_paper_size,False
+B,select_option,A2,tech,T_paper_size,False
+B,select_option,A3,tech,T_paper_size,False
+B,select_option,A4,tech,T_paper_size,False
+B,select_option,A5,tech,T_paper_size,False
+B,select_option,A6,tech,T_paper_size,False
+B,select_option,A7,tech,T_paper_size,False
+B,select_option,A8,tech,T_paper_size,False
+B,select_option,A9,tech,T_paper_size,False
+B,select_option,AB+,tech,T_blood_type,False
+B,select_option,AB-,tech,T_blood_type,False
+B,select_option,ACC-ADS-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-AML-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-ASA-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-ASC-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-ASR-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-ASS-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-BTN-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-JV-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-PAY-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-PINV-RET-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-PRQ-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-PSINV-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-SH-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-SINV-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ACC-SINV-RET-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ASC,tech,T_tech_abbr,False
+B,select_option,Accepted,tech,U_single_word,True
+B,select_option,Added,tech,U_single_word,True
+B,select_option,Always,tech,U_single_word,True
+B,select_option,Arial,tech,U_single_word,True
+B,select_option,Ask,tech,U_single_word,True
+B,select_option,B+,tech,T_blood_type,False
+B,select_option,B-,tech,T_blood_type,False
+B,select_option,B0,tech,T_paper_size,False
+B,select_option,B1,tech,T_paper_size,False
+B,select_option,B10,tech,T_paper_size,False
+B,select_option,B2,tech,T_paper_size,False
+B,select_option,B3,tech,T_paper_size,False
+B,select_option,B4,tech,T_paper_size,False
+B,select_option,B5,tech,T_paper_size,False
+B,select_option,B6,tech,T_paper_size,False
+B,select_option,B7,tech,T_paper_size,False
+B,select_option,B8,tech,T_paper_size,False
+B,select_option,B9,tech,T_paper_size,False
+B,select_option,BFS,tech,T_tech_abbr,False
+B,select_option,BUDGET-.########,tech,U_single_word,True
+B,select_option,Bounced,tech,U_single_word,True
+B,select_option,C5E,tech,T_paper_size,False
+B,select_option,CBAL-.#####,tech,U_single_word,True
+B,select_option,CRM-LEAD-.YYYY.-,tech,U_short_phrase,True
+B,select_option,CRM-OPP-.YYYY.-,tech,U_short_phrase,True
+B,select_option,CSV,tech,T_tech_abbr,False
+B,select_option,CUST-.YYYY.-,tech,U_short_phrase,True
+B,select_option,Comm10E,tech,U_short_phrase,True
+B,select_option,Compressed,tech,U_single_word,True
+B,select_option,Cron,tech,T_tech_word,False
+B,select_option,DELAY,tech,U_single_word,True
+B,select_option,DELETE,tech,U_single_word,True
+B,select_option,DESC,tech,T_tech_abbr,False
+B,select_option,DFS,tech,T_tech_abbr,False
+B,select_option,DLE,tech,U_single_word,True
+B,select_option,DT-,tech,U_single_word,True
+B,select_option,DUNN-.MM.-.YY.-,tech,U_short_phrase,True
+B,select_option,Documents,tech,U_single_word,True
+B,select_option,Dynamic,tech,U_single_word,True
+B,select_option,EAN,tech,T_tech_abbr,False
+B,select_option,Executive,tech,T_paper_size,False
+B,select_option,External,tech,U_single_word,True
+B,select_option,FAILURE,tech,U_single_word,True
+B,select_option,FIFO,tech,T_tech_abbr,False
+B,select_option,Facebook,tech,U_single_word,True
+B,select_option,Fail,tech,U_single_word,True
+B,select_option,Folio,tech,T_paper_size,False
+B,select_option,Fortnightly,tech,U_single_word,True
+B,select_option,GET,tech,T_tech_abbr,False
+B,select_option,GS1,tech,U_single_word,True
+B,select_option,GTIN,tech,T_tech_abbr,False
+B,select_option,General,tech,U_single_word,True
+B,select_option,Geoapify,tech,U_single_word,True
+B,select_option,Google,tech,U_single_word,True
+B,select_option,HERE,tech,U_single_word,True
+B,select_option,HR-DRI-.YYYY.-,tech,U_short_phrase,True
+B,select_option,HR-EMP-,tech,U_short_phrase,True
+B,select_option,ISBN,tech,T_tech_abbr,False
+B,select_option,ISS-.YYYY.-,tech,U_short_phrase,True
+B,select_option,ISSN,tech,T_tech_abbr,False
+B,select_option,Inter,tech,U_single_word,True
+B,select_option,JS,tech,T_tech_abbr,False
+B,select_option,Keycloak,tech,U_single_word,True
+B,select_option,LIFO,tech,T_tech_abbr,False
+B,select_option,Legal,tech,T_paper_size,False
+B,select_option,Letter,tech,T_paper_size,False
+B,select_option,MAT-DN-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-DN-RET-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-DT-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-INS-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-LCV-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-MR-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-MSH-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-MVS-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-PAC-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-PR-RET-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-PRE-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-QA-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-RECO-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-SCR-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-SCR-RET-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MAT-STE-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MFG-BLR-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MFG-PP-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MFG-WO-.YYYY.-,tech,U_short_phrase,True
+B,select_option,MPS.YY.-.######,tech,U_short_phrase,True
+B,select_option,Maybe,tech,U_single_word,True
+B,select_option,NEVER,tech,U_single_word,True
+B,select_option,Never,tech,U_single_word,True
+B,select_option,Nomatim,tech,U_single_word,True
+B,select_option,O+,tech,T_blood_type,False
+B,select_option,O-,tech,T_blood_type,False
+B,select_option,OPTIONS,tech,T_framework_id,False
+B,select_option,Off,tech,U_single_word,True
+B,select_option,OpenLDAP,tech,U_single_word,True
+B,select_option,Outlook.com,tech,T_dotted_id,False
+B,select_option,PATCH,tech,T_tech_abbr,False
+B,select_option,PDF,tech,T_tech_abbr,False
+B,select_option,PMO-,tech,U_single_word,True
+B,select_option,PO-JOB.#####,tech,U_short_phrase,True
+B,select_option,POS-CLO-,tech,U_short_phrase,True
+B,select_option,POST,tech,T_tech_abbr,False
+B,select_option,PRLE-.####,tech,U_single_word,True
+B,select_option,PROJ-.####,tech,U_single_word,True
+B,select_option,PU-SSP-.YYYY.-,tech,U_short_phrase,True
+B,select_option,PUR-ORD-.YYYY.-,tech,U_short_phrase,True
+B,select_option,PUR-RFQ-.YYYY.-,tech,U_short_phrase,True
+B,select_option,PUR-SQTN-.YYYY.-,tech,U_short_phrase,True
+B,select_option,PUT,tech,T_tech_abbr,False
+B,select_option,PZN,tech,T_tech_abbr,False
+B,select_option,Pass,tech,U_single_word,True
+B,select_option,Polling,tech,U_single_word,True
+B,select_option,Random,tech,U_single_word,True
+B,select_option,Regex,tech,T_tech_word,False
+B,select_option,Removed,tech,U_single_word,True
+B,select_option,Reposted,tech,U_single_word,True
+B,select_option,Running,tech,U_single_word,True
+B,select_option,SABB-.########,tech,U_single_word,True
+B,select_option,SAL-CAM-.YYYY.-,tech,U_short_phrase,True
+B,select_option,SAL-ORD-.YYYY.-,tech,U_short_phrase,True
+B,select_option,SAL-QTN-.YYYY.-,tech,U_short_phrase,True
+B,select_option,SC-ORD-.YYYY.-,tech,U_short_phrase,True
+B,select_option,SCI-ORD-.YYYY.-,tech,U_short_phrase,True
+B,select_option,SER-WRN-.YYYY.-,tech,U_short_phrase,True
+B,select_option,SF.YY.-.######,tech,U_short_phrase,True
+B,select_option,SMS,tech,T_tech_abbr,False
+B,select_option,SQL,tech,T_tech_abbr,False
+B,select_option,STO-ITEM-.YYYY.-,tech,U_short_phrase,True
+B,select_option,STO-PICK-.YYYY.-,tech,U_short_phrase,True
+B,select_option,SUCCESS,tech,U_single_word,True
+B,select_option,"SUCCESS,FAILURE",tech,U_short_phrase,True
+B,select_option,"SUCCESS,FAILURE,DELAY",tech,U_short_phrase,True
+B,select_option,SUP-.YYYY.-,tech,U_short_phrase,True
+B,select_option,Section,tech,U_single_word,True
+B,select_option,Sendgrid,tech,U_single_word,True
+B,select_option,Solid,tech,U_single_word,True
+B,select_option,SparkPost,tech,U_single_word,True
+B,select_option,Subtle,tech,U_single_word,True
+B,select_option,TS-.YYYY.-,tech,U_short_phrase,True
+B,select_option,Tabloid,tech,T_paper_size,False
+B,select_option,Top,tech,U_single_word,True
+B,select_option,UPC,tech,T_tech_abbr,False
+B,select_option,UUID,tech,T_tech_abbr,False
+B,select_option,Vimeo,tech,U_single_word,True
+B,select_option,Websocket,tech,U_single_word,True
+B,select_option,XLSX,tech,U_single_word,True
+B,select_option,Yandex.Mail,tech,T_dotted_id,False
+B,select_option,Yellow,tech,U_single_word,True
+B,select_option,YouTube,tech,U_single_word,True
+B,select_option,after_insert,tech,T_snake_id,False
+B,select_option,blue,tech,U_single_word,True
+B,select_option,cancel,tech,U_single_word,True
+B,select_option,check,tech,U_single_word,True
+B,select_option,chrome,tech,U_single_word,True
+B,select_option,comment,tech,U_single_word,True
+B,select_option,create,tech,U_single_word,True
+B,select_option,cyan,tech,U_single_word,True
+B,select_option,dd-mm-yyyy,tech,U_short_phrase,True
+B,select_option,dd.mm.yyyy,tech,T_dotted_id,False
+B,select_option,dd/mm/yyyy,tech,U_short_phrase,True
+B,select_option,default,tech,U_single_word,True
+B,select_option,deferred,tech,U_single_word,True
+B,select_option,delete,tech,U_single_word,True
+B,select_option,download,tech,U_single_word,True
+B,select_option,edit,tech,U_single_word,True
+B,select_option,emacs,tech,U_single_word,True
+B,select_option,email,tech,U_single_word,True
+B,select_option,exchangerate.host,tech,T_dotted_id,False
+B,select_option,export,tech,U_single_word,True
+B,select_option,facebook,tech,U_single_word,True
+B,select_option,failed,tech,U_single_word,True
+B,select_option,fairlogin,tech,U_single_word,True
+B,select_option,file,tech,U_single_word,True
+B,select_option,filter,tech,U_single_word,True
+B,select_option,finished,tech,U_single_word,True
+B,select_option,frankfurter.dev,tech,T_dotted_id,False
+B,select_option,gray,tech,U_single_word,True
+B,select_option,green,tech,U_single_word,True
+B,select_option,home,tech,U_single_word,True
+B,select_option,inbox,tech,U_single_word,True
+B,select_option,list,tech,U_single_word,True
+B,select_option,mm-dd-yyyy,tech,U_short_phrase,True
+B,select_option,mm/dd/yyyy,tech,U_short_phrase,True
+B,select_option,on_cancel,tech,T_snake_id,False
+B,select_option,on_change,tech,T_snake_id,False
+B,select_option,on_submit,tech,T_snake_id,False
+B,select_option,on_trash,tech,T_snake_id,False
+B,select_option,on_update,tech,T_snake_id,False
+B,select_option,on_update_after_submit,tech,T_snake_id,False
+B,select_option,orange,tech,U_single_word,True
+B,select_option,pink,tech,U_single_word,True
+B,select_option,print,tech,U_single_word,True
+B,select_option,purple,tech,U_single_word,True
+B,select_option,queued,tech,U_single_word,True
+B,select_option,read,tech,U_single_word,True
+B,select_option,red,tech,U_single_word,True
+B,select_option,refresh,tech,U_single_word,True
+B,select_option,report,tech,U_single_word,True
+B,select_option,s256,tech,U_single_word,True
+B,select_option,scheduled,tech,U_single_word,True
+B,select_option,search,tech,U_single_word,True
+B,select_option,started,tech,U_single_word,True
+B,select_option,stop,tech,U_single_word,True
+B,select_option,submit,tech,U_single_word,True
+B,select_option,tag,tech,U_single_word,True
+B,select_option,tags,tech,U_single_word,True
+B,select_option,time,tech,U_single_word,True
+B,select_option,trash,tech,U_single_word,True
+B,select_option,twitter,tech,U_single_word,True
+B,select_option,upload,tech,U_single_word,True
+B,select_option,user,tech,U_single_word,True
+B,select_option,vim,tech,U_single_word,True
+B,select_option,vscode,tech,U_single_word,True
+B,select_option,wkhtmltopdf,tech,U_single_word,True
+B,select_option,workflow_transition,tech,T_snake_id,False
+B,select_option,write,tech,U_single_word,True
+B,field_label,CC,tech,T_tech_abbr,False
+B,field_label,CSS,tech,T_tech_abbr,False
+B,field_label,Javascript,tech,U_single_word,True
+B,field_label,Lft,tech,T_framework_id,False
+B,field_label,MPS,tech,T_tech_abbr,False
+B,field_label,Meta,tech,U_single_word,True
+B,field_label,PCV,tech,T_tech_abbr,False
+B,field_label,PID,tech,T_tech_abbr,False
+B,field_label,Period_from_date,tech,T_snake_id,False
+B,field_label,Rgt,tech,T_framework_id,False
+B,field_label,Security.txt,tech,T_filename,False
+B,field_label,UIDNEXT,tech,U_single_word,True
+B,field_label,UIDVALIDITY,tech,U_single_word,True
+B,field_label,icon,tech,U_single_word,True
+B,field_label,material_request_item,tech,T_snake_id,False
+B,field_label,old_parent,tech,T_snake_id,False
+B,field_label,response,tech,U_single_word,True
+B,field_label,rgt,tech,T_framework_id,False
+B,field_label,version_table,tech,T_snake_id,False
+B,role,Guest,tech,U_single_word,True
+B,role,Translator,tech,U_single_word,True
+B,select_option,After Discard,translatable,U_short_phrase,True
+B,select_option,After Rename,translatable,U_short_phrase,True
+B,select_option,Before Discard,translatable,U_short_phrase,True
+B,select_option,Before Print,translatable,U_short_phrase,True
+B,select_option,Before Rename,translatable,U_short_phrase,True
+B,select_option,Client Secret Basic,translatable,U_short_phrase,True
+B,select_option,Client Secret Post,translatable,U_short_phrase,True
+B,select_option,Daily Maintenance,translatable,U_short_phrase,True
+B,select_option,Delete Permanently,translatable,U_short_phrase,True
+B,select_option,Frappe Mail,translatable,U_short_phrase,True
+B,select_option,From Field,translatable,U_short_phrase,True
+B,select_option,Helvetica Neue,translatable,U_short_phrase,True
+B,select_option,Hourly Maintenance,translatable,U_short_phrase,True
+B,select_option,Mark as Closed,translatable,U_short_phrase,True
+B,select_option,Minutes After,translatable,U_short_phrase,True
+B,select_option,Minutes Before,translatable,U_short_phrase,True
+B,select_option,Office 365,translatable,U_single_word,True
+B,select_option,On Payment Charge Processed,translatable,U_short_phrase,True
+B,select_option,On Payment Failed,translatable,U_short_phrase,True
+B,select_option,On Payment Mandate Acquisition Processed,translatable,U_sentence,True
+B,select_option,On Payment Mandate Charge Processed,translatable,U_sentence,True
+B,select_option,On Payment Paid,translatable,U_short_phrase,True
+B,select_option,On hold,translatable,U_short_phrase,True
+B,select_option,Partially Reposted,translatable,U_short_phrase,True
+B,select_option,Task Progress,translatable,U_short_phrase,True
+B,select_option,View Docs,translatable,U_short_phrase,True
+B,select_option,Weighted Distribution,translatable,U_short_phrase,True
+B,select_option,Workflow Task,translatable,U_short_phrase,True
+B,select_option,frankfurter.dev - v2,translatable,U_short_phrase,True
+B,print_format,Accounts Payable Standard,translatable,U_short_phrase,True
+B,print_format,Accounts Payable Summary Standard,translatable,U_short_phrase,True
+B,print_format,Accounts Receivable Standard,translatable,U_short_phrase,True
+B,print_format,Accounts Receivable Summary Standard,translatable,U_short_phrase,True
+B,print_format,Balance Sheet Standard,translatable,U_short_phrase,True
+B,print_format,Bank and Cash Payment Voucher,translatable,U_sentence,True
+B,print_format,Cash Flow Statement Standard,translatable,U_short_phrase,True
+B,print_format,Cheque Printing Format,translatable,U_short_phrase,True
+B,print_format,Delivery Note Standard,translatable,U_short_phrase,True
+B,print_format,Delivery Note with Item Image,translatable,U_sentence,True
+B,print_format,Detailed Tax Invoice,translatable,U_short_phrase,True
+B,print_format,Drop Shipping Format,translatable,U_short_phrase,True
+B,print_format,General Ledger Standard,translatable,U_short_phrase,True
+B,print_format,IRS 1099 Form,translatable,U_short_phrase,True
+B,print_format,Journal Auditing Voucher,translatable,U_short_phrase,True
+B,print_format,P&L Statement Standard,translatable,U_short_phrase,True
+B,print_format,POS Invoice Standard,translatable,U_short_phrase,True
+B,print_format,POS Invoice with Item Image,translatable,U_sentence,True
+B,print_format,Payment Receipt Voucher,translatable,U_short_phrase,True
+B,print_format,Purchase Auditing Voucher,translatable,U_short_phrase,True
+B,print_format,Purchase Invoice Standard,translatable,U_short_phrase,True
+B,print_format,Purchase Invoice with Item Image,translatable,U_sentence,True
+B,print_format,Purchase Order Standard,translatable,U_short_phrase,True
+B,print_format,Purchase Order with Item Image,translatable,U_sentence,True
+B,print_format,Purchase Receipt Serial and Batch Bundle Print,translatable,U_sentence,True
+B,print_format,Purchase eInvoice,translatable,U_short_phrase,True
+B,print_format,Quotation Standard,translatable,U_short_phrase,True
+B,print_format,Quotation with Item Image,translatable,U_short_phrase,True
+B,print_format,Request for Quotation with Item Image,translatable,U_sentence,True
+B,print_format,Return POS Invoice,translatable,U_short_phrase,True
+B,print_format,Sales Auditing Voucher,translatable,U_short_phrase,True
+B,print_format,Sales Invoice Return,translatable,U_short_phrase,True
+B,print_format,Sales Invoice Standard,translatable,U_short_phrase,True
+B,print_format,Sales Invoice with Item Image,translatable,U_sentence,True
+B,print_format,Sales Order Standard,translatable,U_short_phrase,True
+B,print_format,Sales Order with Item Image,translatable,U_sentence,True
+B,print_format,Simplified Tax Invoice,translatable,U_short_phrase,True
+B,print_format,Tax Invoice,translatable,U_short_phrase,True
+B,print_format,Trial Balance Standard,translatable,U_short_phrase,True
+B,number_card,Active RQ Worker,translatable,U_short_phrase,True
+B,number_card,Active Suppliers,translatable,U_short_phrase,True
+B,number_card,Annual Purchase,translatable,U_short_phrase,True
+B,number_card,Average Sales Order Value,translatable,U_short_phrase,True
+B,field_label,Awaiting password,translatable,U_short_phrase,True
+B,field_label,Client Id,translatable,U_short_phrase,True
+B,field_label,Email Id,translatable,U_short_phrase,True
+B,field_label,Frappe CRM Deal,translatable,U_short_phrase,True
+B,field_label,Is standard,translatable,U_short_phrase,True
+B,field_label,Job Id,translatable,U_short_phrase,True
+B,number_card,Open Opportunity,translatable,U_short_phrase,True
+B,number_card,Published Web Forms,translatable,U_short_phrase,True
+B,number_card,Published Web Pages,translatable,U_short_phrase,True
+B,field_label,Reference name,translatable,U_short_phrase,True
+B,field_label,Restrict to Domain,translatable,U_short_phrase,True
+B,field_label,Roles Html,translatable,U_short_phrase,True
+B,number_card,Sales Orders Count,translatable,U_short_phrase,True
+B,number_card,Scheduled Jobs,translatable,U_short_phrase,True
+B,field_label,Select Doctype,translatable,U_short_phrase,True
+B,field_label,TOS URI,translatable,U_short_phrase,True
+B,field_label,Time format,translatable,U_short_phrase,True
+B,number_card,Timesheet Working Hours,translatable,U_short_phrase,True
+B,number_card,Total Incoming Bills,translatable,U_short_phrase,True
+B,number_card,Total Incoming Payment,translatable,U_short_phrase,True
+B,number_card,Total Outgoing Bills,translatable,U_short_phrase,True
+B,number_card,Total Outgoing Payment,translatable,U_short_phrase,True
+B,number_card,Total System Users,translatable,U_short_phrase,True
+B,number_card,Total Website Users,translatable,U_short_phrase,True
+B,field_label,User Id,translatable,U_short_phrase,True
+B,field_label,Userinfo URI,translatable,U_short_phrase,True
+B,dt_action,Clear Cache,translatable,U_short_phrase,True
+B,dt_action,Skip Next Execution,translatable,U_short_phrase,True
+B,web_form,Request for Account Deletion,translatable,U_short_phrase,True
+B,web_form,Update Profile,translatable,U_short_phrase,True
+B,role,Marketing Manager,translatable,U_short_phrase,True
