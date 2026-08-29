@@ -8931,7 +8931,6 @@ msgstr "DocType"
 
 #. Label of a Link field in DocType 'Permission Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "DocType"
 msgstr "DocType"
@@ -9143,7 +9142,6 @@ msgstr "文档"
 
 #. Label of a Dynamic Link field in DocType 'Permission Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "Document"
 msgstr "文档"
@@ -21814,7 +21812,6 @@ msgstr "产量"
 
 #. Label of a Code field in DocType 'Permission Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "Output"
 msgstr "产量"
@@ -22518,7 +22515,6 @@ msgstr "权限错误"
 
 #. Name of a DocType
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgid "Permission Inspector"
 msgstr "权限错误"
 
@@ -22557,7 +22553,6 @@ msgstr "权限规则"
 
 #. Label of a Select field in DocType 'Permission Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "Permission Type"
 msgstr "权限规则"
@@ -33589,7 +33584,6 @@ msgstr "用户"
 
 #. Label of a Link field in DocType 'Permission Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "User"
 msgstr "用户"
@@ -36078,7 +36072,6 @@ msgstr "靠右对齐"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "amend"
 msgstr "修改"
@@ -36204,7 +36197,6 @@ msgstr "相机"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "cancel"
 msgstr "注销"
@@ -36294,7 +36286,6 @@ msgstr "评论"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "create"
 msgstr "建立"
@@ -36359,7 +36350,6 @@ msgstr "递延"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "delete"
 msgstr "删除"
@@ -36447,7 +36437,6 @@ msgstr "喷射"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "email"
 msgstr "电子邮件"
@@ -36483,7 +36472,6 @@ msgstr "惊叹号标志"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "export"
 msgstr "出口"
@@ -36714,7 +36702,6 @@ msgstr "图标"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "import"
 msgstr "输入"
@@ -37092,7 +37079,6 @@ msgstr "加号"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "print"
 msgstr "打印"
@@ -37148,7 +37134,6 @@ msgstr "随机"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "read"
 msgstr "阅读"
@@ -37200,7 +37185,6 @@ msgstr "重复"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "report"
 msgstr "报告"
@@ -37284,7 +37268,6 @@ msgstr "搜索"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "select"
 msgstr "选择"
@@ -37292,7 +37275,6 @@ msgstr "选择"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "share"
 msgstr "分享"
@@ -37413,7 +37395,6 @@ msgstr "字符串值，即{0}或uid = {0} ， ou =用户， dc =示例， dc = c
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "submit"
 msgstr "提交"
@@ -37617,7 +37598,6 @@ msgstr "扳手"
 #. Option for the 'Permission Type' (Select) field in DocType 'Permission
 #. Inspector'
 #: core/doctype/permission_inspector/permission_inspector.json
-#, fuzzy
 msgctxt "Permission Inspector"
 msgid "write"
 msgstr "写"

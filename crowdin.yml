@@ -1,0 +1,39 @@
+# =============================================================================
+# Crowdin 配置 — ERPNext / Frappe 繁简中文翻译包
+# -----------------------------------------------------------------------------
+# 本文件让本仓库的翻译可直接接入 Crowdin 平台（自建 Crowdin 项目，或镜像
+# ERPNext 官方 translate.erpnext.com 的项目结构）。
+#
+# 上游 frappe/erpnext 与 frappe/frappe 的官方 crowdin.yml 约定：
+#   source      : <app>/locale/main.pot
+#   translation : <app>/locale/%two_letters_code%.po
+# 本配置沿用同一来源模板 (main.pot)，并以 %locale_with_underscore% 确保
+# 简体 -> zh.po、繁体 -> zh_TW.po，与上游 locale 目录文件名完全一致。
+#
+# 使用方式（需先安装 Crowdin CLI: https://crowdin.com/page/cli-tool ）：
+#   export CROWDIN_PROJECT_ID=你的项目ID
+#   export CROWDIN_PERSONAL_TOKEN=你的API令牌
+#   crowdin upload sources                         # 上传 main.pot 来源字串
+#   crowdin upload translations --language zh      # 上传简体翻译
+#   crowdin upload translations --language zh_TW   # 上传繁体翻译
+#   crowdin download                              # 取回最新翻译（回到 locale/）
+# =============================================================================
+
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+preserve_hierarchy: true
+
+files:
+  - source: /locale/erpnext/main.pot
+    translation: /locale/erpnext/%locale_with_underscore%.po
+    languages_mapping:
+      locale_with_underscore:
+        zh-CN: zh
+        zh-TW: zh_TW
+
+  - source: /locale/frappe/main.pot
+    translation: /locale/frappe/%locale_with_underscore%.po
+    languages_mapping:
+      locale_with_underscore:
+        zh-CN: zh
+        zh-TW: zh_TW
