@@ -184,7 +184,7 @@ msgstr ""
 #: website/doctype/website_settings/website_settings.json
 msgctxt "Website Settings"
 msgid "&lt;head&gt; HTML"
-msgstr "<head> HTML"
+msgstr "&lt;head&gt; HTML"
 
 #: public/js/form_builder/store.js:201
 msgid "'In Global Search' is not allowed for field {0} of type {1}"
@@ -1465,7 +1465,7 @@ msgctxt "Website Settings"
 msgid ""
 "Added HTML in the &lt;head&gt; section of the web page, primarily used for "
 "website verification and SEO"
-msgstr "在网页的<head>部分添加了HTML，主要用于网站验证和SEO"
+msgstr "在网页的&lt;head&gt;部分添加了HTML，主要用于网站验证和SEO"
 
 #: core/doctype/log_settings/log_settings.py:82
 msgid "Added default log doctypes: {}"
